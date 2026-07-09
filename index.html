@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>સરસ્વતી વિદ્યાલય, રાજુલા</title>
+    <style>
+        /* --- ગ્લોબલ સ્ટાઈલ (આખી વેબસાઈટ માટે) --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #333; background-color: #f8f9fa; scroll-behavior: smooth; }
+        
+        /* --- હેડર અને લોગો સેક્શન --- */
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; text-align: center; padding: 40px 20px; }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; letter-spacing: 1px; }
+        header p { font-size: 1.2rem; color: #ffd700; font-style: italic; }
+
+        /* --- નેવિગેશન મેનુ બાર (હંમેશા ઉપર ચોંટેલું રહેશે) --- */
+        nav { background-color: #222; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        nav a { color: white; padding: 15px 20px; text-decoration: none; font-size: 1.1rem; font-weight: bold; transition: 0.3s; }
+        nav a:hover { background-color: #ffd700; color: #222; }
+
+        /* --- સેક્શન અને કન્ટેનર --- */
+        .section { padding: 60px 20px; max-width: 1100px; margin: 0 auto; }
+        .section:nth-child(even) { background-color: #ffffff; } /* એક આછું અને એક વ્હાઇટ બેકગ્રાઉન્ડ */
+        h2 { text-align: center; font-size: 2rem; color: #1e3c72; margin-bottom: 30px; position: relative; padding-bottom: 10px; }
+        h2::after { content: ''; width: 80px; height: 4px; background: #ffd700; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+
+        /* --- પેજ ૧: હોમ અને ગેલેરી સ્ટાઈલ --- */
+        .about-text { text-align: center; font-size: 1.2rem; max-width: 800px; margin: 0 auto 40px auto; color: #555; }
+        .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .gallery img { width: calc(33.33% - 20px); min-width: 280px; height: 200px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: 0.3s; }
+        .gallery img:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.2); }
+
+        /* --- પેજ ૨: પ્રવૃત્તિઓ (Activities) સ્ટાઈલ --- */
+        .activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .activity-card { background: white; padding: 25px; border-radius: 8px; border-top: 5px solid #1e3c72; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .activity-card h3 { color: #2a5298; margin-bottom: 10px; }
+
+        /* --- પેજ ૩: સ્ટાફ કોષ્ટક (Staff Table) સ્ટાઈલ --- */
+        .table-responsive { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #1e3c72; color: white; font-size: 1.1rem; }
+        tr:hover { background-color: #f1f5f9; }
+
+        /* --- પેજ ૪: એડમિશન અને બાળકોના ફોટા --- */
+        .admission-box { background: #fff3cd; border: 2px dashed #ffc107; padding: 30px; text-align: center; border-radius: 8px; margin-bottom: 40px; }
+        .blink { color: #dc3545; font-size: 1.5rem; font-weight: bold; animation: blinker 1.5s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+        
+        .children-gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+        .child-card { text-align: center; }
+        .child-card img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #1e3c72; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .child-card p { margin-top: 10px; font-weight: bold; color: #1e3c72; }
+
+        /* --- ફૂટર --- */
+        footer { background-color: #222; color: white; text-align: center; padding: 20px; font-size: 1rem; }
+
+        /* મોબાઈલ માટે સેટિંગ્સ */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; text-align: center; }
+            nav a { padding: 10px; border-bottom: 1px solid #333; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>સરસ્વતી વિદ્યાલય, રાજુલા</h1>
+        <p>|| વિદ્યા વિનયેન શોભતે ||</p>
+    </header>
+
+    <nav>
+        <a href="#home">હોમ / ફોટોગ્રાફ્સ</a>
+        <a href="#activities">પ્રવૃત્તિઓ</a>
+        <a href="#staff">સ્ટાફની વિગતો</a>
+        <a href="#admission">એડમિશન & વિદ્યાર્થીઓ</a>
+    </nav>
+
+    <div id="home" class="section">
+        <h2>અમારા વિશે (About Us)</h2>
+        <p class="about-text">
+            સરસ્વતી વિદ્યાલય, રાજુલામાં આપનું હાર્દિક સ્વાગત છે. અમારી શાળા છેલ્લા ઘણા વર્ષોથી રાજુલા પંથકમાં શ્રેષ્ઠ અને સંસ્કારયુક્ત શિક્ષણ આપતી અગ્રણી સંસ્થા છે. અમારો મુખ્ય ઉદ્દેશ્ય બાળકોનો શારીરિક, માનસિક અને બૌદ્ધિક સર્વાંગી વિકાસ કરવાનો છે.
+        </p>
+        
+        <h2>શાળાના ફોટોગ્રાફ્સ</h2>
+        <div class="gallery">
+         
+            <img src="lbr.jpg" alt="પ્રાર્થના હોલ">
+            <img src="sci.jpg" alt="કોમ્પ્યુટર લેબ">
+	    <img src="comp1.jpg" alt="કોમ્પ્યુટર લેબ">
+	    
+        </div>
+    </div>
+
+    <div id="activities" class="section">
+        <h2>શાળાની પ્રવૃત્તિઓ</h2>
+        <div class="activities-grid">
+            <div class="activity-card">
+                <h3>🏆 રમત-ગમત મહોત્સવ (Sports Day)</h3>
+                <p>દર વર્ષે શાળામાં ક્રિકેટ, ખો-ખો, કબડ્ડી અને એથ્લેટિક્સ જેવી રમતોત્સવનું ભવ્ય આયોજન કરવામાં આવે છે જેથી બાળકો તંદુરસ્ત રહે.</p>
+            </div>
+            <div class="activity-card">
+                <h3>🎨 સાંસ્કૃતિક કાર્યક્રમ (Cultural Events)</h3>
+                <p>નવરાત્રી મહોત્સવ, ગણેશોત્સવ, વાર્ષિક મહોત્સવ અને રાષ્ટ્રીય તહેવારોની ઉજવણી ખૂબ જ ઉત્સાહભેર કરવામાં આવે છે.</p>
+            </div>
+            <div class="activity-card">
+                <h3>🔬 વિજ્ઞાન મેળો (Science & Art Exhibition)</h3>
+                <p>બાળકોમાં રહેલી વૈજ્ઞાનિક અને કલાત્મક શક્તિઓને બહાર લાવવા માટે દર વર્ષે પ્રદર્શનનું આયોજન થાય છે.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="staff" class="section">
+        <h2>અમારો શૈક્ષણિક સ્ટાફ</h2>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>શિક્ષકનું નામ</th>
+                        <th>હોદ્દો (Role)</th>
+                        <th>લાયકાત (Qualification)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>KRISHNA SIR</td>
+                        <td> Principal</td>
+                        <td>M.A., B.Ed.</td>
+                    </tr>
+                    <tr>
+                        <td>BHAVESH SIR</td>
+                        <td> SIR (વિજ્ઞાન)</td>
+                        <td>B.Sc., B.Ed.</td>                    
+                    <tr>
+                        <td>CHIRAG SIR</td>
+                        <td>SIR ( સામાજિક વિજ્ઞાન)</td>
+                        <td>M.A., M.Ed.</td>
+                    </tr>
+                    <tr>
+                        <td>YAKSHA SIR</td>
+                        <td> SIR (MATHS)</td>
+                        <td>B.Sc., B.Ed.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="admission" class="section">
+        <h2>પ્રવેશ પ્રક્રિયા (Admission Open)</h2>
+        <div class="admission-box">
+            <p class="blink">📢 નવા સત્ર ૨૦૨૬-૨૭ માટે એડમિશન ઓપન છે! 📢</p>
+            <p style="margin-top: 15px; font-size: 1.1rem;">
+                ધોરણ ૧ થી ૧૦ માં પ્રવેશ મેળવવા માટે ફોર્મ શાળાની ઓફિસમાંથી સવારે ૮:૦૦ થી બપોરે ૧૨:૦૦ સુધીમાં મેળવી લેવું. <br>
+                <b>મર્યાદિત સીટો હોવાથી વહેલા તે પહેલાના ધોરણે પ્રવેશ આપવામાં આવશે.</b>
+            </p>
+        </div>
+
+        <h2>અમારા તેજસ્વી વિદ્યાર્થીઓ</h2>
+        <div class="children-gallery">
+            <div class="child-card">
+                <img src="11.jpeg" alt="પ્રાર્થના હોલ">
+
+                <p>VISAR ARHAM</p>
+            </div>
+            
+            <div class="child-card">
+              <img src="hitarth.jpeg" alt="પ્રાર્થના હોલ">
+
+                <p>MEHTA HITARTH</p>
+            </div>
+           <div class="child-card">
+              <img src="nirbhay.jpeg" alt="પ્રાર્થના હોલ">
+
+                <p>PANDAV NIRBHAY</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 સરસ્વતી વિદ્યાલય, રાજુલા. સર્વાધિકાર સુરક્ષિત.</p>
+    </footer>
+
+</body>
+</html>
